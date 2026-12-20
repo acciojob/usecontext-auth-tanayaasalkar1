@@ -1,11 +1,14 @@
-
-import React from "react";
-import './../styles/App.css';
-
-const App = () => {
+import React from 'react';
+import { useState } from 'react'
+import AuthContext from './AuthContext.jsx'
+import Auth from './Auth.jsx'
+function App() {
+  const [isAuth, setIsAuth] = useState(false)
   return (
     <div>
-        {/* Do not remove the main div */}
+      <AuthContext.Provider value={{ isAuth, setIsAuth }}>
+        <Auth />
+      </AuthContext.Provider>
     </div>
   )
 }
